@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ink-and-terminal inspired launch theme. Compose owns the in-app UI. -->
+    <style name="Theme.TraceBackVisualizer" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/traceback_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+
+    <!-- AndroidX SplashScreen: keeps launch fast while Python and Hilt start. -->
+    <style name="Theme.TraceBackVisualizer.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/traceback_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/ic_launcher_background</item>
+        <item name="postSplashScreenTheme">@style/Theme.TraceBackVisualizer</item>
+    </style>
+</resources>

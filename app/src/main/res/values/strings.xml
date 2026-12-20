@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TraceBack Visualizer</string>
+    <string name="app_tagline">Turn Python tracebacks into a story you can follow.</string>
+</resources>

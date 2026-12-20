@@ -1,0 +1,402 @@
+[
+  {
+    "id": "name_typo",
+    "errorType": "NAME_ERROR",
+    "code": "user_name = \"Aarav\"\nprint(usr_name)\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(usr_name)\nNameError: name 'usr_name' is not defined\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "name_before_assignment",
+    "errorType": "NAME_ERROR",
+    "code": "print(total)\ntotal = 10\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    print(total)\nNameError: name 'total' is not defined\n",
+    "expectedLine": 1,
+    "expectsFix": true
+  },
+  {
+    "id": "name_unbound_local",
+    "errorType": "NAME_ERROR",
+    "code": "def show():\n    print(score)\n    score = 90\nshow()\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 4, in <module>\n    show()\n  File \"main.py\", line 2, in show\n    print(score)\nUnboundLocalError: cannot access local variable 'score' where it is not associated with a value\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "name_function_typo",
+    "errorType": "NAME_ERROR",
+    "code": "def greet():\n    print(\"hi\")\ngreet_me()\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    greet_me()\nNameError: name 'greet_me' is not defined\n",
+    "expectedLine": 3,
+    "expectsFix": true
+  },
+  {
+    "id": "name_other_scope",
+    "errorType": "NAME_ERROR",
+    "code": "def make():\n    secret = 42\nmake()\nprint(secret)\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 4, in <module>\n    print(secret)\nNameError: name 'secret' is not defined\n",
+    "expectedLine": 4,
+    "expectsFix": false
+  },
+  {
+    "id": "type_concat",
+    "errorType": "TYPE_ERROR",
+    "code": "age = 21\nprint(\"Age: \" + age)\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(\"Age: \" + age)\nTypeError: can only concatenate str (not \"int\") to str\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "type_unsupported",
+    "errorType": "TYPE_ERROR",
+    "code": "value = 2\nprint(value + \"3\")\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(value + \"3\")\nTypeError: unsupported operand type(s) for +: 'int' and 'str'\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "type_len_number",
+    "errorType": "TYPE_ERROR",
+    "code": "count = 42\nprint(len(count))\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(len(count))\nTypeError: object of type 'int' has no len()\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "type_not_callable",
+    "errorType": "TYPE_ERROR",
+    "code": "count = 5\ncount()\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    count()\nTypeError: 'int' object is not callable\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "type_bad_index",
+    "errorType": "TYPE_ERROR",
+    "code": "items = [1, 2]\nprint(items[\"one\"])\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(items[\"one\"])\nTypeError: list indices must be integers or slices, not str\n",
+    "expectedLine": 2,
+    "expectsFix": false
+  },
+  {
+    "id": "index_off_end",
+    "errorType": "INDEX_ERROR",
+    "code": "marks = [72, 85, 90]\nprint(marks[3])\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(marks[3])\nIndexError: list index out of range\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "index_empty",
+    "errorType": "INDEX_ERROR",
+    "code": "items = []\nprint(items[0])\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(items[0])\nIndexError: list index out of range\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "index_negative",
+    "errorType": "INDEX_ERROR",
+    "code": "marks = (72, 85, 90)\nprint(marks[-4])\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(marks[-4])\nIndexError: tuple index out of range\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "index_string",
+    "errorType": "INDEX_ERROR",
+    "code": "name = \"Aarav\"\nprint(name[8])\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(name[8])\nIndexError: string index out of range\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "index_nested",
+    "errorType": "INDEX_ERROR",
+    "code": "grid = [[1, 2], [3, 4]]\nprint(grid[1][2])\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(grid[1][2])\nIndexError: list index out of range\n",
+    "expectedLine": 2,
+    "expectsFix": false
+  },
+  {
+    "id": "key_missing",
+    "errorType": "KEY_ERROR",
+    "code": "student = {\"name\": \"Aarav\", \"marks\": 91}\nprint(student[\"score\"])\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(student[\"score\"])\nKeyError: 'score'\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "key_missing_city",
+    "errorType": "KEY_ERROR",
+    "code": "person = {\"name\": \"Meera\", \"age\": 20}\nprint(person[\"city\"])\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(person[\"city\"])\nKeyError: 'city'\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "key_typo",
+    "errorType": "KEY_ERROR",
+    "code": "data = {\"total\": 10, \"count\": 2}\nprint(data[\"totl\"])\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(data[\"totl\"])\nKeyError: 'totl'\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "key_nested",
+    "errorType": "KEY_ERROR",
+    "code": "config = {\"db\": {\"host\": \"localhost\"}}\nprint(config[\"db\"][\"port\"])\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(config[\"db\"][\"port\"])\nKeyError: 'port'\n",
+    "expectedLine": 2,
+    "expectsFix": false
+  },
+  {
+    "id": "key_runtime",
+    "errorType": "KEY_ERROR",
+    "code": "key = input()\ndata = {}\nprint(data[key])\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    print(data[key])\nKeyError: 'name'\n",
+    "expectedLine": 3,
+    "expectsFix": false
+  },
+  {
+    "id": "value_int_text",
+    "errorType": "VALUE_ERROR",
+    "code": "age = int(\"twelve\")\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    age = int(\"twelve\")\nValueError: invalid literal for int() with base 10: 'twelve'\n",
+    "expectedLine": 1,
+    "expectsFix": true
+  },
+  {
+    "id": "value_float_text",
+    "errorType": "VALUE_ERROR",
+    "code": "price = float(\"abc\")\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    price = float(\"abc\")\nValueError: could not convert string to float: 'abc'\n",
+    "expectedLine": 1,
+    "expectsFix": true
+  },
+  {
+    "id": "value_int_decimal",
+    "errorType": "VALUE_ERROR",
+    "code": "score = int(\"12.5\")\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    score = int(\"12.5\")\nValueError: invalid literal for int() with base 10: '12.5'\n",
+    "expectedLine": 1,
+    "expectsFix": true
+  },
+  {
+    "id": "value_math_domain",
+    "errorType": "VALUE_ERROR",
+    "code": "import math\nprint(math.sqrt(-1))\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(math.sqrt(-1))\nValueError: math domain error\n",
+    "expectedLine": 2,
+    "expectsFix": false
+  },
+  {
+    "id": "value_empty",
+    "errorType": "VALUE_ERROR",
+    "code": "number = int(\"\")\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    number = int(\"\")\nValueError: invalid literal for int() with base 10: ''\n",
+    "expectedLine": 1,
+    "expectsFix": false
+  },
+  {
+    "id": "attr_str_append",
+    "errorType": "ATTRIBUTE_ERROR",
+    "code": "name = \"Aarav\"\nname.append(\"!\")\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    name.append(\"!\")\nAttributeError: 'str' object has no attribute 'append'\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "attr_list_add",
+    "errorType": "ATTRIBUTE_ERROR",
+    "code": "items = [1, 2]\nitems.add(3)\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    items.add(3)\nAttributeError: 'list' object has no attribute 'add'\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "attr_none",
+    "errorType": "ATTRIBUTE_ERROR",
+    "code": "result = None\nresult.append(1)\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    result.append(1)\nAttributeError: 'NoneType' object has no attribute 'append'\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "attr_dict_append",
+    "errorType": "ATTRIBUTE_ERROR",
+    "code": "data = {\"a\": 1}\ndata.append(\"b\", 2)\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    data.append(\"b\", 2)\nAttributeError: 'dict' object has no attribute 'append'\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "attr_int_upper",
+    "errorType": "ATTRIBUTE_ERROR",
+    "code": "count = 10\nprint(count.upper())\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(count.upper())\nAttributeError: 'int' object has no attribute 'upper'\n",
+    "expectedLine": 2,
+    "expectsFix": false
+  },
+  {
+    "id": "zero_variable",
+    "errorType": "ZERO_DIVISION_ERROR",
+    "code": "total = 120\nstudents = 0\naverage = total / students\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    average = total / students\nZeroDivisionError: division by zero\n",
+    "expectedLine": 3,
+    "expectsFix": true
+  },
+  {
+    "id": "zero_literal",
+    "errorType": "ZERO_DIVISION_ERROR",
+    "code": "print(10 / 0)\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    print(10 / 0)\nZeroDivisionError: division by zero\n",
+    "expectedLine": 1,
+    "expectsFix": true
+  },
+  {
+    "id": "zero_modulo",
+    "errorType": "ZERO_DIVISION_ERROR",
+    "code": "print(10 % 0)\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    print(10 % 0)\nZeroDivisionError: integer modulo by zero\n",
+    "expectedLine": 1,
+    "expectsFix": true
+  },
+  {
+    "id": "zero_floor",
+    "errorType": "ZERO_DIVISION_ERROR",
+    "code": "print(10 // 0)\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    print(10 // 0)\nZeroDivisionError: integer division or modulo by zero\n",
+    "expectedLine": 1,
+    "expectsFix": true
+  },
+  {
+    "id": "zero_function",
+    "errorType": "ZERO_DIVISION_ERROR",
+    "code": "def get_zero():\n    return 0\nprint(100 / get_zero())\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 3, in <module>\n    print(100 / get_zero())\nZeroDivisionError: division by zero\n",
+    "expectedLine": 3,
+    "expectsFix": false
+  },
+  {
+    "id": "indent_def",
+    "errorType": "INDENTATION_ERROR",
+    "code": "def greet():\nprint(\"Hello\")\ngreet()\n",
+    "traceback": "  File \"main.py\", line 2\n    print(\"Hello\")\n    ^\nIndentationError: expected an indented block after function definition on line 1\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "indent_if",
+    "errorType": "INDENTATION_ERROR",
+    "code": "score = 75\nif score > 50:\nprint(\"Pass\")\n",
+    "traceback": "  File \"main.py\", line 3\n    print(\"Pass\")\n    ^\nIndentationError: expected an indented block after 'if' statement on line 2\n",
+    "expectedLine": 3,
+    "expectsFix": true
+  },
+  {
+    "id": "indent_unexpected",
+    "errorType": "INDENTATION_ERROR",
+    "code": "score = 75\n    print(score)\n",
+    "traceback": "  File \"main.py\", line 2\n    print(score)\n    ^\nIndentationError: unexpected indent\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "indent_try",
+    "errorType": "INDENTATION_ERROR",
+    "code": "try:\nprint(1)\nexcept Exception:\npass\n",
+    "traceback": "  File \"main.py\", line 2\n    print(1)\n    ^\nIndentationError: expected an indented block after 'try' statement on line 1\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "indent_for",
+    "errorType": "INDENTATION_ERROR",
+    "code": "for i in range(3):\nprint(i)\n",
+    "traceback": "  File \"main.py\", line 2\n    print(i)\n    ^\nIndentationError: expected an indented block after 'for' statement on line 1\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "syntax_colon",
+    "errorType": "SYNTAX_ERROR",
+    "code": "score = 75\nif score > 50\n    print(\"Pass\")\n",
+    "traceback": "  File \"main.py\", line 2\n    if score > 50\n    ^\nSyntaxError: expected ':'\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "syntax_paren",
+    "errorType": "SYNTAX_ERROR",
+    "code": "print(\"hi\"\n",
+    "traceback": "  File \"main.py\", line 1\n    print(\"hi\"\n    ^\nSyntaxError: '(' was never closed\n",
+    "expectedLine": 1,
+    "expectsFix": true
+  },
+  {
+    "id": "syntax_quote",
+    "errorType": "SYNTAX_ERROR",
+    "code": "name = \"Aarav\nprint(name)\n",
+    "traceback": "  File \"main.py\", line 1\n    name = \"Aarav\n    ^\nSyntaxError: unterminated string literal (detected at line 1)\n",
+    "expectedLine": 1,
+    "expectsFix": true
+  },
+  {
+    "id": "syntax_assign_if",
+    "errorType": "SYNTAX_ERROR",
+    "code": "x = 1\nif x = 1:\n    print(x)\n",
+    "traceback": "  File \"main.py\", line 2\n    if x = 1:\n    ^\nSyntaxError: invalid syntax\n",
+    "expectedLine": 2,
+    "expectsFix": true
+  },
+  {
+    "id": "syntax_for_colon",
+    "errorType": "SYNTAX_ERROR",
+    "code": "for i in range(3)\n    print(i)\n",
+    "traceback": "  File \"main.py\", line 1\n    for i in range(3)\n    ^\nSyntaxError: expected ':'\n",
+    "expectedLine": 1,
+    "expectsFix": true
+  },
+  {
+    "id": "module_sklearn",
+    "errorType": "MODULE_NOT_FOUND_ERROR",
+    "code": "import sklearn\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    import sklearn\nModuleNotFoundError: No module named 'sklearn'\n",
+    "expectedLine": 1,
+    "expectsFix": true
+  },
+  {
+    "id": "module_cv2",
+    "errorType": "MODULE_NOT_FOUND_ERROR",
+    "code": "import cv2\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    import cv2\nModuleNotFoundError: No module named 'cv2'\n",
+    "expectedLine": 1,
+    "expectsFix": true
+  },
+  {
+    "id": "module_bs4",
+    "errorType": "MODULE_NOT_FOUND_ERROR",
+    "code": "from bs4 import BeautifulSoup\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    from bs4 import BeautifulSoup\nModuleNotFoundError: No module named 'bs4'\n",
+    "expectedLine": 1,
+    "expectsFix": true
+  },
+  {
+    "id": "module_local",
+    "errorType": "MODULE_NOT_FOUND_ERROR",
+    "code": "import helper\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    import helper\nModuleNotFoundError: No module named 'helper'\n",
+    "expectedLine": 1,
+    "expectsFix": true
+  },
+  {
+    "id": "module_pandas",
+    "errorType": "MODULE_NOT_FOUND_ERROR",
+    "code": "import pandas as pd\n",
+    "traceback": "Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    import pandas as pd\nModuleNotFoundError: No module named 'pandas'\n",
+    "expectedLine": 1,
+    "expectsFix": true
+  }
+]

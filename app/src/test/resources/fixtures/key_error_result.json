@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "errorType": "KEY_ERROR",
+  "exceptionName": "KeyError",
+  "errorMessage": "'score'",
+  "plainEnglish": "The dictionary has no key named 'score'. Python looked it up and found nothing, so it raised KeyError instead of returning a value.",
+  "failingLine": 3,
+  "failingLineText": "print(student[\"score\"])",
+  "callStack": [
+    {
+      "file": "main.py",
+      "line": 3,
+      "function": "<module>",
+      "codeLine": "print(student[\"score\"])",
+      "isFailingFrame": true
+    }
+  ],
+  "steps": [
+    {
+      "title": "Python stopped here",
+      "explanation": "The traceback points to line 3 of main.py. Python stopped here. The code on that line is: print(student[\"score\"])",
+      "highlightLines": [
+        3
+      ],
+      "variableState": [],
+      "focus": "CODE"
+    },
+    {
+      "title": "What the error means",
+      "explanation": "The dictionary has no key named 'score'. Python looked it up and found nothing, so it raised KeyError instead of returning a value. Python's exact message was: \"KeyError: 'score'\"",
+      "highlightLines": [
+        3
+      ],
+      "variableState": [],
+      "focus": "OVERVIEW"
+    },
+    {
+      "title": "Variables at this point",
+      "explanation": "The analyzer found 2 name(s) visible before line 3. 2 value(s) could be read directly from the source. Names marked UNKNOWN are only available while the program runs; they are never guessed.",
+      "highlightLines": [],
+      "variableState": [
+        {
+          "name": "student",
+          "value": "{'name': 'Aarav', 'marks': 91}",
+          "typeName": "dict",
+          "isKnown": true,
+          "note": "module-level variable"
+        },
+        {
+          "name": "subject",
+          "value": "'Maths'",
+          "typeName": "str",
+          "isKnown": true,
+          "note": "module-level variable"
+        }
+      ],
+      "focus": "VARIABLES"
+    },
+    {
+      "title": "How Python got here",
+      "explanation": "Python was running this file directly, so there is one frame. When the program grows, this panel will show every function call that led to the error.",
+      "highlightLines": [
+        3
+      ],
+      "variableState": [],
+      "focus": "CALL_STACK"
+    },
+    {
+      "title": "How to move forward",
+      "explanation": "Print or inspect the available keys and compare them with the key you used. If the key is optional, use dict.get() or check 'if key in data' before reading it. Treat this as a debugging direction, not a guaranteed fix. Change one thing and run the program again.",
+      "highlightLines": [],
+      "variableState": [],
+      "focus": "FIX"
+    }
+  ],
+  "fix": null,
+  "confidence": "HIGH",
+  "source": "RULES",
+  "latencyMs": 7,
+  "warnings": [
+    "Static analysis only: your code was parsed, never executed.",
+    "Values that can only be determined at runtime are marked UNKNOWN and are never guessed."
+  ],
+  "analysisMode": "STATIC_ONLY"
+}

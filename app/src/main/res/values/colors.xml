@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="traceback_background">#0B1020</color>
+    <color name="traceback_background_light">#F6F7FB</color>
+    <color name="ic_launcher_background">#0B1020</color>
+</resources>
