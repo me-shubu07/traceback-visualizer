@@ -32,3 +32,7 @@ Thumbs.db
 # Signing
 *.jks
 *.keystore
+
+# Python bytecode (Chaquopy source tree)
+__pycache__/
+*.pyc
